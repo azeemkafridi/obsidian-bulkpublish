@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.8.0 (2026-11-28)
+
+### Changed
+
+- **Long posts on X.** An X account with a paid X subscription (Basic,
+  Premium or Premium+) can now take captions up to 25,000 characters. The
+  280-character check applies only when a selected X account has no paid
+  subscription; one such account keeps the whole post at 280.
+- The "Too long for X" message now says that accounts with a paid X
+  subscription can post up to 25,000 characters, and to reconnect the
+  account on the Channels page if it has one. Accounts connected before
+  this change have no subscription on record until they are reconnected.
+
 ## 1.7.0 (2026-10-09)
 
 ### Removed

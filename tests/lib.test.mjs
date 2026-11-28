@@ -22,6 +22,9 @@ import {
 	splitFrontmatter,
 	stripMarkdown,
 	validateCharLimits,
+	xCharLimit,
+	xLongPostsAllowed,
+	X_LONG_POST_HINT,
 	CHAR_LIMITS,
 	DEFAULT_X_COSTS,
 	resolveDiscordChannel,
@@ -245,8 +248,58 @@ test("validateCharLimits: within limits", () => {
 test("validateCharLimits: over X limit, message exact", () => {
 	const caption = "a".repeat(295);
 	assert.deepEqual(validateCharLimits(caption, ["x", "x", "facebook"]), [
-		"Too long for X (Twitter): 295/280 characters (15 over).",
+		"Too long for X (Twitter): 295/280 characters (15 over). " +
+			"X accounts with a paid X subscription can post up to 25,000 characters: " +
+			"if this account has one, reconnect it on the Channels page.",
 	]);
+});
+
+const xChannel = (id, xSubscription) => ({
+	id,
+	platform: "x",
+	accountName: `acct${id}`,
+	isActive: true,
+	metadata: xSubscription === undefined ? {} : { xSubscription },
+});
+
+test("xLongPostsAllowed: only Basic, Premium and PremiumPlus", () => {
+	for (const tier of ["Basic", "Premium", "PremiumPlus"]) assert.equal(xLongPostsAllowed({ xSubscription: tier }), true);
+	for (const tier of ["None", "premium", "", null]) assert.equal(xLongPostsAllowed({ xSubscription: tier }), false);
+	assert.equal(xLongPostsAllowed({}), false);
+	assert.equal(xLongPostsAllowed(null), false);
+	assert.equal(xLongPostsAllowed(undefined), false);
+});
+
+test("validateCharLimits: Premium X channel accepts 1,000 characters", () => {
+	const caption = "a".repeat(1000);
+	assert.deepEqual(validateCharLimits(caption, ["x"], [xChannel("1", "Premium")]), []);
+	assert.equal(xCharLimit([xChannel("1", "PremiumPlus"), xChannel("2", "Basic")]), 25000);
+});
+
+test("validateCharLimits: Premium X channel still capped at 25,000", () => {
+	const caption = "a".repeat(25001);
+	assert.deepEqual(validateCharLimits(caption, ["x"], [xChannel("1", "Premium")]), [
+		"Too long for X (Twitter): 25001/25000 characters (1 over).",
+	]);
+});
+
+test("validateCharLimits: Premium plus standard X channel refused at 280", () => {
+	const caption = "a".repeat(1000);
+	const channels = [xChannel("1", "Premium"), xChannel("2", "None")];
+	assert.equal(xCharLimit(channels), 280);
+	assert.deepEqual(validateCharLimits(caption, ["x", "x"], channels), [
+		`Too long for X (Twitter): 1000/280 characters (720 over). ${X_LONG_POST_HINT}`,
+	]);
+});
+
+test("validateCharLimits: None or missing X subscription refused at 280", () => {
+	const caption = "a".repeat(281);
+	for (const ch of [xChannel("1", "None"), xChannel("1", undefined), { ...xChannel("1"), metadata: null }]) {
+		assert.equal(validateCharLimits(caption, ["x"], [ch]).length, 1);
+	}
+	// Non-X channels do not affect the X limit
+	const linkedin = { id: "9", platform: "linkedin", accountName: "li", isActive: true };
+	assert.equal(xCharLimit([linkedin]), 280);
 });
 
 test("validateCharLimits: counts code points not UTF-16 units", () => {

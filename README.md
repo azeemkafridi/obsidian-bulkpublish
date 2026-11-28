@@ -103,7 +103,7 @@ The publish modal has a **Link tracking** dropdown:
 
 It is a dropdown rather than a checkbox because those are three distinct states: an untouched checkbox could not be told apart from a deliberate *Off*. There is no plugin-level setting for it either — the organization setting already is the global default.
 
-Links are rewritten **at publish time, per channel**, so a note going to two accounts on the same platform gets distinct codes. Shortening is **skipped** for any channel where the rewrite would push the post past that platform's character limit — a short URL is 28 characters and can be *longer* than the link it replaces, so on X (280) or Bluesky (300) a note that fit could otherwise fail to publish. The post still goes out with its original links, and records no clicks for that channel.
+Links are rewritten **at publish time, per channel**, so a note going to two accounts on the same platform gets distinct codes. Shortening is **skipped** for any channel where the rewrite would push the post past that platform's character limit — a short URL is 28 characters and can be *longer* than the link it replaces, so on X (280 for most accounts) or Bluesky (300) a note that fit could otherwise fail to publish. The post still goes out with its original links, and records no clicks for that channel.
 
 
 ## Discord
@@ -150,7 +150,7 @@ The modal blocks publishing when the caption exceeds a selected platform's limit
 | Platform | Limit (characters) |
 |---|---|
 | Snapchat | 160 |
-| X (Twitter) | 280 |
+| X (Twitter) | 280 (25,000 for accounts with a paid X subscription) |
 | Bluesky | 300 |
 | Threads, Mastodon, Pinterest | 500 |
 | Google Business Profile | 1,500 |
@@ -161,6 +161,8 @@ The modal blocks publishing when the caption exceeds a selected platform's limit
 | YouTube | 5,000 |
 | Tumblr | 32,768 |
 | Facebook | 63,206 |
+
+X allows up to 25,000 characters when every selected X account has a paid X subscription (Basic, Premium or Premium+). One standard account in the selection keeps the whole post at 280. BulkPublish learns an account's subscription when you connect it, so if you subscribed after connecting, reconnect the account on the Channels page.
 
 ## Development
 

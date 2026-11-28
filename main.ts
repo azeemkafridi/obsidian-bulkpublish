@@ -748,10 +748,12 @@ class PublishModal extends Modal {
 		this.refreshPreview();
 	}
 
+	private selectedChannels(): Channel[] {
+		return this.channels.filter((c) => this.selectedChannelIds.has(c.id));
+	}
+
 	private selectedPlatforms(): string[] {
-		return this.channels
-			.filter((c) => this.selectedChannelIds.has(c.id))
-			.map((c) => c.platform);
+		return this.selectedChannels().map((c) => c.platform);
 	}
 
 	private includedMediaCount(): number {
@@ -763,7 +765,7 @@ class PublishModal extends Modal {
 	private refreshValidation() {
 		if (!this.validationEl) return;
 		this.validationEl.empty();
-		const messages = validateCharLimits(this.caption, this.selectedPlatforms());
+		const messages = validateCharLimits(this.caption, this.selectedPlatforms(), this.selectedChannels());
 		const servers = this.selectedDiscordServers();
 		// Only once every server's channels have loaded, so "choose a channel"
 		// is not shown while the list is still on its way.
@@ -877,7 +879,7 @@ class PublishModal extends Modal {
 			new Notice("BulkPublish: caption is empty and no media selected.");
 			return;
 		}
-		const violations = validateCharLimits(this.caption, this.selectedPlatforms());
+		const violations = validateCharLimits(this.caption, this.selectedPlatforms(), this.selectedChannels());
 		if (violations.length > 0) {
 			new Notice(`BulkPublish: ${violations[0]}`);
 			return;

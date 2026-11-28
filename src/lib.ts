@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 
 export const CHAR_LIMITS: Record<string, number> = {
-	x: 280,
+	x: 280, // 25,000 for X accounts with a paid X subscription: see xCharLimit
 	threads: 500,
 	bluesky: 300,
 	mastodon: 500,
@@ -47,23 +47,63 @@ export function platformLabel(platform: string): string {
 	return PLATFORM_LABELS[platform] ?? platform;
 }
 
+// X allows long posts (up to 25,000 characters) for accounts with a paid X
+// subscription. GET /api/channels reports the tier X gave at last connect as
+// `metadata.xSubscription`; anything else (None, unknown, or a channel
+// connected before the tier was recorded) keeps the standard 280.
+export const X_STANDARD_CHAR_LIMIT = 280;
+export const X_LONG_POST_CHAR_LIMIT = 25000;
+export const X_LONG_POST_TIERS = ["Basic", "Premium", "PremiumPlus"];
+
+/** True when this X channel's subscription allows long posts. */
+export function xLongPostsAllowed(metadata: Channel["metadata"]): boolean {
+	if (!metadata || typeof metadata !== "object") return false;
+	const tier = metadata.xSubscription;
+	return typeof tier === "string" && X_LONG_POST_TIERS.includes(tier);
+}
+
+/**
+ * The X limit for a post to these channels: 25,000 only when EVERY selected X
+ * channel has a paid X subscription, otherwise 280. One standard account keeps
+ * the whole post at 280, the same rule the server applies.
+ */
+export function xCharLimit(channels: Channel[]): number {
+	const xChannels = channels.filter((c) => c.platform === "x");
+	if (xChannels.length === 0) return X_STANDARD_CHAR_LIMIT;
+	return xChannels.every((c) => xLongPostsAllowed(c.metadata))
+		? X_LONG_POST_CHAR_LIMIT
+		: X_STANDARD_CHAR_LIMIT;
+}
+
+/** Appended to a "Too long for X" message at the standard limit. */
+export const X_LONG_POST_HINT =
+	"X accounts with a paid X subscription can post up to 25,000 characters: " +
+	"if this account has one, reconnect it on the Channels page.";
+
 /**
  * Validate a caption against the char limits of the selected platforms.
  * Returns one exact message per violated platform, e.g.:
- *   "Too long for X (Twitter): 295/280 characters (15 over)."
+ *   "Too long for X (Twitter): 295/280 characters (15 over). X accounts with …"
+ *
+ * Pass the selected channels so X can use each account's subscription. Without
+ * them X is checked at the standard 280.
  */
-export function validateCharLimits(caption: string, platforms: string[]): string[] {
+export function validateCharLimits(
+	caption: string,
+	platforms: string[],
+	channels: Channel[] = []
+): string[] {
 	const len = [...caption].length; // count code points, not UTF-16 units
 	const messages: string[] = [];
 	const seen = new Set<string>();
 	for (const platform of platforms) {
 		if (seen.has(platform)) continue;
 		seen.add(platform);
-		const limit = CHAR_LIMITS[platform];
+		const limit = platform === "x" ? xCharLimit(channels) : CHAR_LIMITS[platform];
 		if (limit !== undefined && len > limit) {
-			messages.push(
-				`Too long for ${platformLabel(platform)}: ${len}/${limit} characters (${len - limit} over).`
-			);
+			let message = `Too long for ${platformLabel(platform)}: ${len}/${limit} characters (${len - limit} over).`;
+			if (platform === "x" && limit === X_STANDARD_CHAR_LIMIT) message += ` ${X_LONG_POST_HINT}`;
+			messages.push(message);
 		}
 	}
 	return messages;
@@ -387,8 +427,12 @@ export interface Channel {
 	platform: string;
 	accountName: string;
 	isActive: boolean;
-	/** For Discord, `channelId` is the text channel saved as the server's default. */
-	metadata?: { channelId?: string | null } | null;
+	/**
+	 * For Discord, `channelId` is the text channel saved as the server's default.
+	 * For X, `xSubscription` is the account's X subscription at last connect
+	 * (`Basic`, `Premium`, `PremiumPlus` or `None`; absent on older channels).
+	 */
+	metadata?: { channelId?: string | null; xSubscription?: string | null } | null;
 }
 
 /**
