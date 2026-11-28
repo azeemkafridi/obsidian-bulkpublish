@@ -55,11 +55,22 @@ export const X_STANDARD_CHAR_LIMIT = 280;
 export const X_LONG_POST_CHAR_LIMIT = 25000;
 export const X_LONG_POST_TIERS = ["Basic", "Premium", "PremiumPlus"];
 
+/**
+ * A tier reduced to lowercase letters, so `Premium`, `premium`, `PremiumPlus`,
+ * `Premium+` and `premium_plus` compare equal. X gives these values only as
+ * examples, not as a fixed list, so the comparison does not bet on spelling.
+ * `+` reads as "plus".
+ */
+export function normalizeXTier(tier: string): string {
+	return tier.toLowerCase().replace(/\+/g, "plus").replace(/[^a-z]/g, "");
+}
+const X_LONG_POST_TIER_KEYS: ReadonlySet<string> = new Set([...X_LONG_POST_TIERS].map(normalizeXTier));
+
 /** True when this X channel's subscription allows long posts. */
 export function xLongPostsAllowed(metadata: Channel["metadata"]): boolean {
 	if (!metadata || typeof metadata !== "object") return false;
 	const tier = metadata.xSubscription;
-	return typeof tier === "string" && X_LONG_POST_TIERS.includes(tier);
+	return typeof tier === "string" && X_LONG_POST_TIER_KEYS.has(normalizeXTier(tier));
 }
 
 /**

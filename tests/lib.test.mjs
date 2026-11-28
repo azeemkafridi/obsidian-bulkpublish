@@ -264,7 +264,9 @@ const xChannel = (id, xSubscription) => ({
 
 test("xLongPostsAllowed: only Basic, Premium and PremiumPlus", () => {
 	for (const tier of ["Basic", "Premium", "PremiumPlus"]) assert.equal(xLongPostsAllowed({ xSubscription: tier }), true);
-	for (const tier of ["None", "premium", "", null]) assert.equal(xLongPostsAllowed({ xSubscription: tier }), false);
+	for (const tier of ["None", "PremiumLite", "", null, 7]) assert.equal(xLongPostsAllowed({ xSubscription: tier }), false);
+	// X gives tier names only as examples, so spelling and case variants count.
+	for (const tier of ["premium", "PREMIUM", "Premium+", "premium_plus", " basic "]) assert.equal(xLongPostsAllowed({ xSubscription: tier }), true, tier);
 	assert.equal(xLongPostsAllowed({}), false);
 	assert.equal(xLongPostsAllowed(null), false);
 	assert.equal(xLongPostsAllowed(undefined), false);
