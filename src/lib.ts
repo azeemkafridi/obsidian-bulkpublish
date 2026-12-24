@@ -91,23 +91,33 @@ export const X_LONG_POST_HINT =
 	"X accounts with a paid X subscription can post up to 25,000 characters: " +
 	"if this account has one, reconnect it on the Channels page.";
 
+const MENTION_TAG = /@\[([^\]\n]+)\]\((?:urn:li:(?:organization|person):[A-Za-z0-9_-]+|facebook:page:\d{1,30})\)/g;
+const LINK = /https?:\/\/[^\s<>"{}|\\^`[\]]+/gi;
+// The same pattern BulkPublish uses, without its list of domain endings.
+const BARE_LINK = /(^|[^a-z0-9@$#\-_./])((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}(?![a-z0-9@+-])(?::\d{1,5})?(?:\/[^\s<>"{}|\\^`[\]]*)?(?:\?[^\s<>"{}|\\^`[\]]*)?)/gi;
+
 /**
- * Caption length as BulkPublish counts it when it accepts a post. A link on X or
- * Mastodon is 23 characters whatever its length. Telegram counts the text a
- * reader sees, so once a caption is over the limit its Markdown marks and link
- * addresses are left out: that can only count short, never long, and
- * BulkPublish makes the exact check.
+ * Caption length for the limit check, close to how BulkPublish counts it when it
+ * accepts a post: a link on X or Mastodon is 23 characters whatever its length
+ * (on X also one written without https://), a mention tag counts as its name, and
+ * once a Telegram caption is over the limit its formatting marks and link
+ * addresses are left out. Where it cannot be exact it counts short, so a caption
+ * BulkPublish would take is not refused here; BulkPublish makes the exact check.
  */
 export function platformLength(text: string, platform: string): number {
-	const s = text || "";
-	let n = [...s].length;
-	if (platform === "telegram" && n > CHAR_LIMITS.telegram) {
-		return [...s.replace(/\]\([^)\s]*\)/g, "]").replace(/[*_~|`[\]\\]/g, "")].length;
+	const s = (text || "").replace(MENTION_TAG, "@$1");
+	if (platform === "telegram" && [...s].length > CHAR_LIMITS.telegram) {
+		return [...s.replace(/```[^\n`]*\n?/g, "").replace(/\]\((?:[^()\s]|\([^()\s]*\))*\)/g, "]").replace(/[*_~|`[\]\\]/g, "")].length;
 	}
-	if (platform === "x" || platform === "mastodon") {
-		for (const url of s.match(/https?:\/\/[^\s<>"{}|\\^`[\]]+/gi) || []) {
-			n += 23 - [...url.replace(/[.,;:!?)]+$/, "")].length;
-		}
+	let n = [...s].length;
+	if (platform !== "x" && platform !== "mastodon") return n;
+	const size = (link: string) => [...link.replace(/[.,;:!?)]+$/, "")].length;
+	for (const link of s.match(LINK) || []) n += 23 - size(link);
+	if (platform === "x") {
+		s.replace(LINK, " ").replace(BARE_LINK, (match, _before, link: string) => {
+			n -= Math.max(0, size(link) - 23);
+			return match;
+		});
 	}
 	return n;
 }

@@ -605,3 +605,10 @@ test("Telegram: Markdown marks and link addresses never make a caption too long"
 	assert.deepEqual(validateCharLimits("[site](https://example.com/" + "a".repeat(4200) + ")", ["telegram"]), []);
 	assert.equal(validateCharLimits("a".repeat(4097), ["telegram"]).length, 1);
 });
+
+test("an address without https://, a mention tag and a code block count as BulkPublish counts them", () => {
+  assert.deepEqual(validateCharLimits("a".repeat(250) + " www.example.com/" + "b".repeat(60), ["x"]), []);
+  assert.deepEqual(validateCharLimits("a".repeat(270) + " @[Acme](facebook:page:1234567890)", ["x"]), []);
+  assert.deepEqual(validateCharLimits("w".repeat(4085) + "\n```javascript\nab\n```", ["telegram"]), []);
+  assert.match(validateCharLimits("a".repeat(260) + " www.example.com/" + "b".repeat(60), ["x"])[0], /284\/280/);
+});

@@ -5,7 +5,9 @@
 ### Fixed
 
 - A link counts as 23 characters on X and Mastodon, as those networks and
-  BulkPublish count it. A caption with a long link was refused as too long.
+  BulkPublish count it. A caption with a long link was refused as too long. On X
+  this includes an address written without https://.
+- A mention tag counts as the name it shows.
 - A Telegram caption is no longer refused because of its Markdown marks or
   link addresses, which Telegram does not count.
 
