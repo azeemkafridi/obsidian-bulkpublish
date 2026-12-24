@@ -594,3 +594,14 @@ test("platformOutcome: only published is success; unconfirmed is its own failure
 	assert.equal(platformOutcome("processing"), "pending");
 	assert.match(UNCONFIRMED_MESSAGE, /could not confirm.*Check the account before retrying.*post twice/);
 });
+
+test("a link counts as 23 on X, at full length elsewhere", () => {
+	const text = "see https://example.com/" + "a".repeat(300);
+	assert.deepEqual(validateCharLimits(text, ["x", "mastodon"]), []);
+	assert.match(validateCharLimits(text, ["x", "bluesky"]).join(), /^Too long for Bluesky: 324\/300/);
+});
+
+test("Telegram: Markdown marks and link addresses never make a caption too long", () => {
+	assert.deepEqual(validateCharLimits("[site](https://example.com/" + "a".repeat(4200) + ")", ["telegram"]), []);
+	assert.equal(validateCharLimits("a".repeat(4097), ["telegram"]).length, 1);
+});

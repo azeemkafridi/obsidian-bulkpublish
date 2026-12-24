@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.8.2 (2026-12-25)
+
+### Fixed
+
+- A link counts as 23 characters on X and Mastodon, as those networks and
+  BulkPublish count it. A caption with a long link was refused as too long.
+- A Telegram caption is no longer refused because of its Markdown marks or
+  link addresses, which Telegram does not count.
+
 ## 1.8.1 (2026-11-28)
 
 ### Changed

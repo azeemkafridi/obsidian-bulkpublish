@@ -92,6 +92,27 @@ export const X_LONG_POST_HINT =
 	"if this account has one, reconnect it on the Channels page.";
 
 /**
+ * Caption length as BulkPublish counts it when it accepts a post. A link on X or
+ * Mastodon is 23 characters whatever its length. Telegram counts the text a
+ * reader sees, so once a caption is over the limit its Markdown marks and link
+ * addresses are left out: that can only count short, never long, and
+ * BulkPublish makes the exact check.
+ */
+export function platformLength(text: string, platform: string): number {
+	const s = text || "";
+	let n = [...s].length;
+	if (platform === "telegram" && n > CHAR_LIMITS.telegram) {
+		return [...s.replace(/\]\([^)\s]*\)/g, "]").replace(/[*_~|`[\]\\]/g, "")].length;
+	}
+	if (platform === "x" || platform === "mastodon") {
+		for (const url of s.match(/https?:\/\/[^\s<>"{}|\\^`[\]]+/gi) || []) {
+			n += 23 - [...url.replace(/[.,;:!?)]+$/, "")].length;
+		}
+	}
+	return n;
+}
+
+/**
  * Validate a caption against the char limits of the selected platforms.
  * Returns one exact message per violated platform, e.g.:
  *   "Too long for X (Twitter): 295/280 characters (15 over). X accounts with …"
@@ -104,13 +125,13 @@ export function validateCharLimits(
 	platforms: string[],
 	channels: Channel[] = []
 ): string[] {
-	const len = [...caption].length; // count code points, not UTF-16 units
 	const messages: string[] = [];
 	const seen = new Set<string>();
 	for (const platform of platforms) {
 		if (seen.has(platform)) continue;
 		seen.add(platform);
 		const limit = platform === "x" ? xCharLimit(channels) : CHAR_LIMITS[platform];
+		const len = platformLength(caption, platform);
 		if (limit !== undefined && len > limit) {
 			let message = `Too long for ${platformLabel(platform)}: ${len}/${limit} characters (${len - limit} over).`;
 			if (platform === "x" && limit === X_STANDARD_CHAR_LIMIT) message += ` ${X_LONG_POST_HINT}`;
