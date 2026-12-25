@@ -4,7 +4,7 @@ Publish the current note — or just a selection — to 15 social media platform
 
 - **Two commands**: *Publish note to social…* and *Publish selection to social…*
 - **Caption prefilled** from the note (frontmatter removed, markdown optionally stripped to plain text)
-- **Channel checkboxes** for every connected account (Facebook, Instagram, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Google Business Profile, LinkedIn, Mastodon, Discord, Telegram, Tumblr, Snapchat)
+- **Channel checkboxes** for every connected account (Facebook, Instagram, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Google Business Profile, LinkedIn, Mastodon, Discord, Telegram, Tumblr, Snapchat), plus Shopify Blog and Webflow CMS, where the note becomes an article (opening in stages; images only)
 - **Channel sets** — your saved channel groups appear as one-click buttons in the modal, and set names work anywhere channel names do (frontmatter, default channels)
 - **Large videos** — files over 100 MB upload in resumable 10 MB chunks (videos up to 1 GB, images up to 100 MB)
 - **Scheduling** via a date/time picker or frontmatter
@@ -161,6 +161,7 @@ The modal blocks publishing when the caption exceeds a selected platform's limit
 | YouTube | 5,000 |
 | Tumblr | 32,768 |
 | Facebook | 63,206 |
+| Shopify Blog, Webflow CMS | 100,000 |
 
 X allows up to 25,000 characters when every selected X account has a paid X subscription (Basic, Premium or Premium+). One standard account in the selection keeps the whole post at 280. BulkPublish learns an account's subscription when you connect it, so if you subscribed after connecting, reconnect the account on the Channels page.
 

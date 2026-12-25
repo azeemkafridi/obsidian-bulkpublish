@@ -23,6 +23,8 @@ export const CHAR_LIMITS: Record<string, number> = {
 	telegram: 4096,
 	tumblr: 32768,
 	snapchat: 160,
+	shopify: 100000,
+	webflow: 100000,
 };
 
 export const PLATFORM_LABELS: Record<string, string> = {
@@ -41,6 +43,8 @@ export const PLATFORM_LABELS: Record<string, string> = {
 	telegram: "Telegram",
 	tumblr: "Tumblr",
 	snapchat: "Snapchat",
+	shopify: "Shopify Blog",
+	webflow: "Webflow CMS",
 };
 
 export function platformLabel(platform: string): string {

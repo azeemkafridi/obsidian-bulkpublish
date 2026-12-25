@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.3 (2026-12-25)
+
+### Added
+
+- Shopify Blog and Webflow CMS channels are named, and notes for them are
+  checked against their 100,000 character limit. The note becomes an article: its
+  first line is the title. They take images, not video. Opening in stages.
+
 ## 1.8.2 (2026-12-25)
 
 ### Fixed
