@@ -9,6 +9,10 @@
   100,000 characters, and 10,000 on Lemmy.
   The first line is the title. Images are optional: up to 20, and only the first
   is used on Lemmy. Only WordPress takes video. Opening in stages.
+- Website channels, which show the post in a block on your own site (Google Sites,
+  Weebly, Jimdo Creator or any site that takes HTML), are named, and notes for them
+  are checked against their 100,000 character limit. Images are optional, up to 20,
+  and there is no video.
 
 ## 1.8.4 (2026-12-28)
 

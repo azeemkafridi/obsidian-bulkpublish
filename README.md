@@ -4,7 +4,7 @@ Publish the current note — or just a selection — to 15 social media platform
 
 - **Two commands**: *Publish note to social…* and *Publish selection to social…*
 - **Caption prefilled** from the note (frontmatter removed, markdown optionally stripped to plain text)
-- **Channel checkboxes** for every connected account (Facebook, Instagram, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Google Business Profile, LinkedIn, Mastodon, Discord, Telegram, Tumblr, Snapchat), plus Shopify Blog, Webflow CMS, WordPress, WordPress.com, Ghost, DEV and Blogger, where the note becomes an article (opening in stages; images only, except that WordPress also takes video), Dribbble, where it becomes a shot (opening in stages; needs one image of exactly 400×300, 800×600 or 1600×1200 pixels), and Lemmy, where it becomes a community post (opening in stages; uses the first image only)
+- **Channel checkboxes** for every connected account (Facebook, Instagram, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Google Business Profile, LinkedIn, Mastodon, Discord, Telegram, Tumblr, Snapchat), plus Shopify Blog, Webflow CMS, WordPress, WordPress.com, Ghost, DEV and Blogger, where the note becomes an article (opening in stages; images only, except that WordPress also takes video), Dribbble, where it becomes a shot (opening in stages; needs one image of exactly 400×300, 800×600 or 1600×1200 pixels), Lemmy, where it becomes a community post (opening in stages; uses the first image only), and Website, where it is added to a block on your own site, such as Google Sites, Weebly or Jimdo Creator (images only)
 - **Channel sets** — your saved channel groups appear as one-click buttons in the modal, and set names work anywhere channel names do (frontmatter, default channels)
 - **Large videos** — files over 100 MB upload in resumable 10 MB chunks (videos up to 1 GB, images up to 100 MB)
 - **Scheduling** via a date/time picker or frontmatter
@@ -161,7 +161,7 @@ The modal blocks publishing when the caption exceeds a selected platform's limit
 | YouTube | 5,000 |
 | Tumblr | 32,768 |
 | Facebook | 63,206 |
-| Shopify Blog, Webflow CMS, WordPress, WordPress.com, Ghost, DEV, Blogger | 100,000 |
+| Shopify Blog, Webflow CMS, WordPress, WordPress.com, Ghost, DEV, Blogger, Website | 100,000 |
 | Lemmy | 10,000 |
 | Dribbble | 5,000 |
 

@@ -32,6 +32,7 @@ export const CHAR_LIMITS: Record<string, number> = {
 	devto: 100000,
 	blogger: 100000,
 	lemmy: 10000,
+	website: 100000,
 };
 
 export const PLATFORM_LABELS: Record<string, string> = {
@@ -59,6 +60,7 @@ export const PLATFORM_LABELS: Record<string, string> = {
 	devto: "DEV",
 	blogger: "Blogger",
 	lemmy: "Lemmy",
+	website: "Website",
 };
 
 export function platformLabel(platform: string): string {
