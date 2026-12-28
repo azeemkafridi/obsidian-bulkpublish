@@ -320,6 +320,12 @@ test("CHAR_LIMITS matches API contract", () => {
 	assert.equal(CHAR_LIMITS.shopify, 100000);
 	assert.equal(CHAR_LIMITS.webflow, 100000);
 	assert.equal(CHAR_LIMITS.dribbble, 5000);
+	assert.equal(CHAR_LIMITS.wordpress, 100000);
+	assert.equal(CHAR_LIMITS.wpcom, 100000);
+	assert.equal(CHAR_LIMITS.ghost, 100000);
+	assert.equal(CHAR_LIMITS.devto, 100000);
+	assert.equal(CHAR_LIMITS.blogger, 100000);
+	assert.equal(CHAR_LIMITS.lemmy, 10000);
 });
 
 // ---------------------------------------------------------------------------

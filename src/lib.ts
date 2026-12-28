@@ -26,6 +26,12 @@ export const CHAR_LIMITS: Record<string, number> = {
 	shopify: 100000,
 	webflow: 100000,
 	dribbble: 5000,
+	wordpress: 100000,
+	wpcom: 100000,
+	ghost: 100000,
+	devto: 100000,
+	blogger: 100000,
+	lemmy: 10000,
 };
 
 export const PLATFORM_LABELS: Record<string, string> = {
@@ -47,6 +53,12 @@ export const PLATFORM_LABELS: Record<string, string> = {
 	shopify: "Shopify Blog",
 	webflow: "Webflow CMS",
 	dribbble: "Dribbble",
+	wordpress: "WordPress",
+	wpcom: "WordPress.com",
+	ghost: "Ghost",
+	devto: "DEV",
+	blogger: "Blogger",
+	lemmy: "Lemmy",
 };
 
 export function platformLabel(platform: string): string {

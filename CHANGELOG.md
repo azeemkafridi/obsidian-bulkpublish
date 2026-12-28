@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.5 (2026-12-28)
+
+### Added
+
+- WordPress, WordPress.com, Ghost, DEV, Blogger and Lemmy channels are named, and
+  notes for them are checked against their limits:
+  100,000 characters, and 10,000 on Lemmy.
+  The first line is the title. Images are optional: up to 20, and only the first
+  is used on Lemmy. Only WordPress takes video. Opening in stages.
+
 ## 1.8.4 (2026-12-28)
 
 ### Added
