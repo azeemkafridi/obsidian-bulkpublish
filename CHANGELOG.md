@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.4 (2026-12-28)
+
+### Added
+
+- Dribbble channels are named, and notes for them are checked against their
+  5,000 character limit.
+  The first line is the shot's title. A shot needs one JPG, PNG or GIF image of
+  exactly 400×300, 800×600 or 1600×1200 pixels, up to 8 MB, and no video.
+  Other people see it only when it comes from a Dribbble Designer Account.
+  Opening in stages.
+
 ## 1.8.3 (2026-12-25)
 
 ### Added

@@ -25,6 +25,7 @@ export const CHAR_LIMITS: Record<string, number> = {
 	snapchat: 160,
 	shopify: 100000,
 	webflow: 100000,
+	dribbble: 5000,
 };
 
 export const PLATFORM_LABELS: Record<string, string> = {
@@ -45,6 +46,7 @@ export const PLATFORM_LABELS: Record<string, string> = {
 	snapchat: "Snapchat",
 	shopify: "Shopify Blog",
 	webflow: "Webflow CMS",
+	dribbble: "Dribbble",
 };
 
 export function platformLabel(platform: string): string {
